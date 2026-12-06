@@ -1,0 +1,31 @@
+name: Java Docker CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Compile and run Java program
+        run: |
+          mkdir out
+          javac -d out src/Main.java
+          java -cp out Main
+
+      - name: Build Docker image
+        run: docker build -t hello-java .
+
+      - name: Run Docker container
+        run: docker run --rm hello-java
